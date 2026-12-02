@@ -11,13 +11,14 @@ function _G.MyTabline()
   local s = ''
   for i, tab in ipairs(vim.api.nvim_list_tabpages()) do
     local hl = (i == vim.fn.tabpagenr()) and '%#TabLineSel#' or '%#TabLine#'
+    local buf = vim.fn.tabpagebuflist(i)[vim.fn.tabpagewinnr(i)]
     local ok, name = pcall(vim.api.nvim_tabpage_get_var, tab, 'tabname')
     if not ok then
-      local buf = vim.fn.tabpagebuflist(i)[vim.fn.tabpagewinnr(i)]
       name = vim.fn.fnamemodify(vim.fn.bufname(buf), ':t')
       if name == '' then name = '[No Name]' end
     end
-    s = s .. hl .. '%' .. i .. 'T ' .. i .. ': ' .. name .. ' '
+    local mod = vim.bo[buf].modified and ' +' or ''
+    s = s .. hl .. '%' .. i .. 'T ' .. i .. ': ' .. name .. mod .. ' '
   end
   return s .. '%#TabLineFill#%T'
 end

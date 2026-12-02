@@ -1,11 +1,11 @@
 -- Debugging: nvim-dap + dap-ui + inline variable values + Telescope pickers.
 --
 -- Stepping during a debug session (arrows only work while a session runs):
---   →  step over      ↓  step into      ↑  step out      ←  step back
+--   →  step over      ↓  step into      ↑  step out      ←  run to cursor
 --   F5 continue  F10 over  F11 into  F12 out  S-F5 stop
 --
--- Adapters are expected in Mason's install dir. Install the ones you need
--- with :Mason — debugpy, js-debug-adapter, delve, codelldb.
+-- Adapters are run from Mason's bin dir. Mason installs them via `tools` in
+-- plugins/lsp.lua (debugpy, js-debug-adapter, codelldb; delve needs Go).
 
 vim.pack.add({
   gh('mfussenegger/nvim-dap'),
@@ -61,7 +61,7 @@ local arrows = {
   ['<Right>'] = { dap.step_over, 'Debug: Step over' },
   ['<Down>'] = { dap.step_into, 'Debug: Step into' },
   ['<Up>'] = { dap.step_out, 'Debug: Step out' },
-  ['<Left>'] = { dap.step_back, 'Debug: Step back' },
+  ['<Left>'] = { dap.run_to_cursor, 'Debug: Run to cursor' },
 }
 local arrows_on = false
 
@@ -86,13 +86,22 @@ local signs = {
   DapBreakpointRejected = { '✗', '#888888' },
 }
 for name, s in pairs(signs) do
-  vim.api.nvim_set_hl(0, name, { fg = s[2] })
   vim.fn.sign_define(name, {
     text = s[1], texthl = name, numhl = name,
     linehl = name == 'DapStopped' and 'DapStoppedLine' or '',
   })
 end
-vim.api.nvim_set_hl(0, 'DapStoppedLine', { bg = '#3c3836' })
+
+-- Colorschemes clear custom highlights, so reapply them on every reload.
+local function dap_hl()
+  for name, s in pairs(signs) do vim.api.nvim_set_hl(0, name, { fg = s[2] }) end
+  vim.api.nvim_set_hl(0, 'DapStoppedLine', { bg = '#3c3836' })
+end
+dap_hl()
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('user-dap-hl', { clear = true }),
+  callback = dap_hl,
+})
 
 -- [[ dap-ui ]]
 dapui.setup({
@@ -159,7 +168,8 @@ require('nvim-dap-virtual-text').setup({
 require('telescope').load_extension('dap')
 
 -- [[ Adapters ]]
-local mason = vim.fn.stdpath('data') .. '/mason/packages'
+-- Mason's bin/ holds stable launcher commands, unlike the package internals.
+local bin = vim.fn.stdpath('data') .. '/mason/bin'
 
 -- Python (debugpy)
 dap.adapters.python = function(cb, config)
@@ -168,8 +178,7 @@ dap.adapters.python = function(cb, config)
     cb({ type = 'server', port = assert(c.port, '`connect.port` is required'), host = c.host or '127.0.0.1',
       options = { source_filetype = 'python' } })
   else
-    cb({ type = 'executable', command = mason .. '/debugpy/venv/bin/python', args = { '-m', 'debugpy.adapter' },
-      options = { source_filetype = 'python' } })
+    cb({ type = 'executable', command = bin .. '/debugpy-adapter', options = { source_filetype = 'python' } })
   end
 end
 
@@ -193,7 +202,7 @@ dap.configurations.python = {
 for _, t in ipairs({ 'node', 'chrome', 'pwa-node', 'pwa-chrome', 'pwa-msedge', 'node-terminal', 'pwa-extensionHost' }) do
   dap.adapters[t] = {
     type = 'server', host = 'localhost', port = '${port}',
-    executable = { command = 'node', args = { mason .. '/js-debug-adapter/js-debug/src/dapDebugServer.js', '${port}' } },
+    executable = { command = bin .. '/js-debug-adapter', args = { '${port}' } },
   }
 end
 for _, ft in ipairs({ 'javascript', 'typescript', 'javascriptreact', 'typescriptreact' }) do
@@ -210,7 +219,7 @@ end
 -- Go (delve)
 dap.adapters.go = {
   type = 'server', port = '${port}',
-  executable = { command = mason .. '/delve/dlv', args = { 'dap', '-l', '127.0.0.1:${port}' } },
+  executable = { command = bin .. '/dlv', args = { 'dap', '-l', '127.0.0.1:${port}' } },
 }
 dap.configurations.go = {
   { type = 'go', name = 'Launch file', request = 'launch', program = '${file}' },
@@ -223,7 +232,7 @@ dap.configurations.go = {
 -- C / C++ / Rust (codelldb)
 dap.adapters.codelldb = {
   type = 'server', port = '${port}',
-  executable = { command = mason .. '/codelldb/extension/adapter/codelldb', args = { '--port', '${port}' } },
+  executable = { command = bin .. '/codelldb', args = { '--port', '${port}' } },
 }
 for _, lang in ipairs({ 'c', 'cpp', 'rust' }) do
   dap.configurations[lang] = {

@@ -8,7 +8,7 @@ vim.pack.add({
   { src = gh("chomosuke/typst-preview.nvim"), version = vim.version.range("1.*") },
 })
 
--- [[ neo-tree ]] floating explorer
+-- [[ neo-tree ]] left sidebar explorer
 -- <leader>e toggle, \ reveal current file (\ again closes)
 -- Inside the tree: <leader>p opens the selected PDF in Sioyek
 local function open_pdf(path)

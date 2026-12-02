@@ -34,11 +34,16 @@ local servers = {
   -- 'rust_analyzer',
 }
 
--- Extra Mason tools (formatters, linters) — names as shown in :Mason
+-- Extra Mason tools (formatters, linters, debug adapters) — names as shown in :Mason
 local tools = {
   'stylua',
   'prettierd',
   'clang-format',
+  -- Debug adapters for plugins/debug.lua
+  'debugpy',
+  'js-debug-adapter',
+  -- 'delve', -- needs `go` installed; enable alongside gopls
+  'codelldb',
 }
 
 require('fidget').setup({})

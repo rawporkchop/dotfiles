@@ -10,6 +10,7 @@ vim.pack.add({
   gh("NMAC427/guess-indent.nvim"),
   gh("nvim-lua/plenary.nvim"), -- needed by todo-comments and telescope
   gh("folke/todo-comments.nvim"),
+  gh("christoomey/vim-tmux-navigator"), -- <C-h/j/k/l> across splits and tmux panes
 })
 
 -- [[ Colorscheme ]]
@@ -104,14 +105,13 @@ require("gitsigns").setup({
     map("n", "<leader>hS", gs.stage_buffer, "[S]tage buffer")
     map("n", "<leader>hR", gs.reset_buffer, "[R]eset buffer")
     map("n", "<leader>hp", gs.preview_hunk, "[P]review hunk")
+    map("n", "<leader>hi", gs.preview_hunk_inline, "Preview hunk [i]nline")
     map("n", "<leader>hb", gs.blame_line, "[B]lame line")
     map("n", "<leader>hd", gs.diffthis, "[D]iff against index")
     map("n", "<leader>hD", function()
       gs.diffthis("@")
     end, "[D]iff against last commit")
-    map("n", "<leader>tb", gs.toggle_current_line_blame, "[T]oggle git [b]lame line")
-    map("n", "<leader>tD", gs.preview_hunk_inline, "[T]oggle git show [D]eleted")
-  end,
+    map("n", "<leader>tb", gs.toggle_current_line_blame, "[T]oggle git [b]lame line")  end,
 })
 
 -- [[ Misc ]]

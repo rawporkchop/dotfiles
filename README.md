@@ -21,9 +21,13 @@ cp -r nvim ~/.config/nvim
 nvim            # installs plugins from nvim-pack-lock.json, then :restart
 ```
 
-Mason installs lua_ls, clangd, ts_ls, eslint, tinymist, stylua, prettierd and
-clang-format in the background. Debug adapters are installed by hand with
-`:Mason`: debugpy, js-debug-adapter, delve, codelldb.
+Mason installs lua_ls, clangd, ts_ls, eslint, tinymist, stylua, prettierd,
+clang-format and the debug adapters (debugpy, js-debug-adapter, codelldb; delve once Go is installed)
+in the background.
+
+For `<C-h/j/k/l>` to cross into tmux panes, tmux needs the other half of
+vim-tmux-navigator (`set -g @plugin 'christoomey/vim-tmux-navigator'` in
+`~/.tmux.conf`, then `prefix + I`).
 
 ## Layout
 
@@ -32,19 +36,19 @@ init.lua                    entry point; requires everything in order
 nvim-pack-lock.json         pinned plugin revisions — commit this
 after/lsp/<server>.lua      per-server overrides (clangd, ts_ls, tinymist, lua_ls)
 lua/config/options.lua      options (clipboard sync off, scrolloff 8, ui2)
-lua/config/keymaps.lua      plugin-free keymaps
+lua/config/keymaps.lua      plugin-free keymaps (system clipboard <leader>y/Y/P)
 lua/config/autocmds.lua     yank highlight, restore cursor, diagnostics
 lua/config/filetypes.lua    .tpp → cpp, .asm → mips, C/C++ 4-space, web/typst 2-space
 lua/config/tabline.lua      :TabRename + numbered tabline
 lua/config/pack.lua         gh() helper, build hooks, :Pack* commands
-lua/plugins/ui.lua          gruvbox, mini.nvim, which-key, gitsigns, autopairs, todo-comments
+lua/plugins/ui.lua          gruvbox, mini.nvim, which-key, gitsigns, autopairs, todo-comments, tmux-navigator
 lua/plugins/treesitter.lua
 lua/plugins/telescope.lua
 lua/plugins/lsp.lua         servers + Mason tools list
 lua/plugins/completion.lua  blink.cmp
-lua/plugins/format.lua      conform (format on save everywhere, <leader>tf toggles)
+lua/plugins/format.lua      conform (format on save; C/C++ only with .clang-format; <leader>tf toggles)
 lua/plugins/debug.lua       nvim-dap + UI + adapters
-lua/plugins/tools.lua       neo-tree (float), lazygit, img-clip, typst-preview
+lua/plugins/tools.lua       neo-tree (left sidebar), lazygit, img-clip, typst-preview
 ```
 
 ## Key bindings worth remembering
@@ -56,9 +60,11 @@ lua/plugins/tools.lua       neo-tree (float), lazygit, img-clip, typst-preview
 | `<leader>pi` | paste image |
 | `<leader>f` / `<leader>tf` | format / toggle format on save |
 | `<leader>d…` | debug (db breakpoint, dc continue, du UI, df… Telescope) |
-| ← ↑ → ↓ | **during a debug session only**: step back / out / over / into |
+| ← ↑ → ↓ | **during a debug session only**: run to cursor / out / over / into |
 | F5 F10 F11 F12 S-F5 | continue / over / into / out / stop |
-| `<leader>h…`, `]c` `[c` | git hunks |
+| `<leader>h…`, `]c` `[c` | git hunks (`<leader>hi` preview inline) |
+| `<leader>y` / `<leader>Y` / `<leader>P` | yank / yank line / paste with the system clipboard |
+| `<C-h/j/k/l>` | move between splits and tmux panes |
 | `<leader>R` | `:restart` |
 | `:TabRename name` | name the current tab |
 
@@ -84,8 +90,8 @@ lua/plugins/tools.lua       neo-tree (float), lazygit, img-clip, typst-preview
 
 Kept: named tabs, .tpp/.asm filetypes, scrolloff 8, per-language indent, clipboard
 sync off, gruvbox, clangd/ts_ls/eslint/tinymist, prettierd + clang-format, format
-on save for all filetypes (now including C/C++), nvim-dap (arrow keys stepping only
-during a session), lazygit, neo-tree float with the Sioyek PDF mapping, img-clip,
+on save for all filetypes (C/C++ only in projects with a `.clang-format`), nvim-dap (arrow keys stepping only
+during a session), lazygit, neo-tree (now a left sidebar) with the Sioyek PDF mapping, img-clip,
 typst-preview, gitsigns hunk keymaps.
 
 Newly working: autopairs. It was in the old config but never loaded.

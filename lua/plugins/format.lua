@@ -14,10 +14,16 @@ local function has_project_config(ctx, names)
 end
 
 require("conform").setup({
-  notify_on_error = false,
-  -- Format on save for every filetype. Toggle with <leader>tf.
-  format_on_save = function()
+  notify_on_error = true,
+  -- Format on save for every filetype, except C/C++ outside projects with a
+  -- .clang-format (avoids noisy diffs in other people's repos). <leader>f
+  -- still formats anywhere. Toggle with <leader>tf.
+  format_on_save = function(buf)
     if vim.g.disable_autoformat then
+      return
+    end
+    local ft = vim.bo[buf].filetype
+    if (ft == "c" or ft == "cpp") and not vim.fs.root(buf, { ".clang-format", "_clang-format" }) then
       return
     end
     return { timeout_ms = 500, lsp_format = "fallback" }
