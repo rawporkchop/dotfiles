@@ -1,0 +1,5 @@
+[user]
+	name = oliver
+	email = olarsson@uci.edu
+[core]
+	excludesfile = ~/.gitignore_global

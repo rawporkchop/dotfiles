@@ -1,0 +1,112 @@
+# ~/.config/alacritty/alacritty.toml
+# Gruvbox Dark (medium), converted from Display P3 to sRGB so it looks like iTerm2. Based on ellisonleao/gruvbox.nvim and the lualine gruvbox theme.
+# Needs Alacritty 0.13+ (TOML config).
+
+[general]
+live_config_reload = true
+
+[env]
+# Alacritty sets TERM=alacritty when its terminfo is installed (the .app bundles it).
+# Fall back to xterm-256color if programs complain about an unknown terminal.
+# TERM = "xterm-256color"
+
+[window]
+padding = { x = 0, y = 0 }
+dynamic_padding = false         # leftover partial row goes to the very bottom instead of being split top/bottom
+decorations = "Buttonless"      # macOS: no traffic lights, still resizable; tiles cleanly in AeroSpace
+opacity = 1.0
+startup_mode = "Windowed"
+option_as_alt = "Both"          # macOS: Option sends Alt/Meta, so <M-…> maps work in Neovim and tmux
+
+[scrolling]
+history = 10000                 # tmux keeps its own history; this is for plain shells
+
+[font]
+normal      = { family = "MonaspiceXe NF", style = "Regular" }
+bold        = { family = "MonaspiceXe NF", style = "Bold" }
+italic      = { family = "MonaspiceXe NF", style = "Italic" }
+bold_italic = { family = "MonaspiceXe NF", style = "Bold Italic" }
+size = 17.0
+
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+unfocused_hollow = true
+
+[mouse]
+hide_when_typing = true
+
+[selection]
+save_to_clipboard = true
+
+# ---------------------------------------------------------------- Gruvbox Dark
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[colors.primary]
+background = "#282828"
+foreground = "#eedaad"
+dim_foreground = "#ab9881"
+bright_foreground = "#fdf1c2"
+
+[colors.cursor]
+text = "#282828"
+cursor = "#eedaad"
+
+[colors.vi_mode_cursor]
+text = "#282828"
+cursor = "#ffba00"
+
+[colors.selection]
+text = "CellForeground"
+background = "#514944"
+
+[colors.search.matches]
+foreground = "#282828"
+background = "#e29600"
+
+[colors.search.focused_match]
+foreground = "#282828"
+background = "#ff7700"
+
+[colors.hints.start]
+foreground = "#282828"
+background = "#ffba00"
+
+[colors.hints.end]
+foreground = "#282828"
+background = "#7aa697"
+
+[colors.footer_bar]
+foreground = "#eedaad"
+background = "#3d3836"
+
+[colors.normal]
+black   = "#282828"
+red     = "#df0001"
+green   = "#989700"
+yellow  = "#e29600"
+blue    = "#278789"
+magenta = "#bd5d87"
+cyan    = "#569f65"
+white   = "#ab9881"
+
+[colors.bright]
+black   = "#958272"
+red     = "#ff2f1f"
+green   = "#b7bb00"
+yellow  = "#ffba00"
+blue    = "#7aa697"
+magenta = "#e0819b"
+cyan    = "#7fc274"
+white   = "#eedaad"
+
+[colors.dim]
+black   = "#1c2021"
+red     = "#ac0000"
+green   = "#7a7400"
+yellow  = "#c07200"
+blue    = "#00687a"
+magenta = "#9a3973"
+cyan    = "#297d55"
+white   = "#958272"
+
