@@ -1,0 +1,7 @@
+.DS_Store
+*~
+*.un~
+*.bak
+*.zwc
+karabiner/.config/karabiner/automatic_backups/
+**/.claude/settings.local.json
