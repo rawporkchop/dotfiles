@@ -20,7 +20,11 @@ vim.cmd.colorscheme("gruvbox")
 -- [[ mini.nvim ]] — a collection of small, independent modules
 -- Icons (also stands in for nvim-web-devicons for other plugins, lualine included)
 if vim.g.have_nerd_font then
-  require("mini.icons").setup()
+  require("mini.icons").setup({
+    -- Resolve .conf files by name/path (kitty.conf -> kitty) instead of the
+    -- cached extension icon, which depends on the cwd it was first looked up in.
+    use_file_extension = function(ext) return ext ~= "conf" end,
+  })
   MiniIcons.mock_nvim_web_devicons()
 end
 
