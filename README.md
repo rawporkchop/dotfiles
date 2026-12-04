@@ -13,6 +13,7 @@ Each top-level folder is a Stow package whose contents mirror `$HOME`:
 | `git`       | `~/.gitconfig`, `~/.gitignore_global`, `~/.config/git` |
 | `karabiner` | `~/.config/karabiner`                      |
 | `alacritty` | `~/.config/alacritty`                      |
+| `kitty`     | `~/.config/kitty`                          |
 
 `Brewfile` lists everything installed with Homebrew.
 
