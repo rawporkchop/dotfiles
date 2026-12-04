@@ -120,9 +120,8 @@
       "src": "https://github.com/folke/todo-comments.nvim"
     },
     "typst-preview.nvim": {
-      "rev": "1c2e19486397be1c580b560fc50ee36abe329c46",
-      "src": "https://github.com/chomosuke/typst-preview.nvim",
-      "version": "1.0.0 - 2.0.0"
+      "rev": "59028097432682e8f619ed61b24333c6e5f79a97",
+      "src": "https://github.com/al-kot/typst-preview.nvim"
     },
     "vim-tmux-navigator": {
       "rev": "fb217852efb294a50a10507fc8d53709696b6e23",
