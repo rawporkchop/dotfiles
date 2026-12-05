@@ -35,7 +35,8 @@ local prettier_configs = {
 }
 
 -- Config files that opt a project into format on save, per filetype.
--- Filetypes not listed here never format on save.
+-- Filetypes not listed here never format on save. JS/TS projects also opt in
+-- with a "format" script in package.json (see format_script_formatters).
 local format_configs = {
   lua = { "stylua.toml", ".stylua.toml" },
   c = { ".clang-format", "_clang-format" },
@@ -45,15 +46,52 @@ for _, ft in ipairs({ "javascript", "javascriptreact", "typescript", "typescript
   format_configs[ft] = prettier_configs
 end
 
--- Prettier can also be configured via a "prettier" key in package.json.
-local function package_json_has_prettier(dir)
+-- package.json files from the buffer's directory up to the filesystem root,
+-- nearest first, decoded.
+local function package_jsons(dir)
+  local found = {}
   for _, file in ipairs(vim.fs.find("package.json", { upward = true, path = dir, limit = math.huge })) do
     local ok, json = pcall(vim.json.decode, table.concat(vim.fn.readfile(file), "\n"))
-    if ok and type(json) == "table" and json.prettier ~= nil then
+    if ok and type(json) == "table" then
+      table.insert(found, json)
+    end
+  end
+  return found
+end
+
+-- Prettier can also be configured via a "prettier" key in package.json.
+local function package_json_has_prettier(dir)
+  for _, json in ipairs(package_jsons(dir)) do
+    if json.prettier ~= nil then
       return true
     end
   end
   return false
+end
+
+-- The tool behind the project's `pnpm format` (the "format" script in the
+-- nearest package.json that names a known formatter), as conform formatters.
+-- conform and prettierd use the project's copy in node_modules when there is
+-- one, so the version and config match the script's. nil if no such script.
+local script_formatters = {
+  { "biome check", { "biome-check" } },
+  { "biome", { "biome" } },
+  { "dprint", { "dprint" } },
+  { "oxfmt", { "oxfmt" } },
+  { "prettier", prettier },
+}
+local function format_script_formatters(buf)
+  local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(buf))
+  for _, json in ipairs(package_jsons(dir)) do
+    local script = type(json.scripts) == "table" and json.scripts.format
+    if type(script) == "string" then
+      for _, entry in ipairs(script_formatters) do
+        if script:find(entry[1], 1, true) then
+          return entry[2]
+        end
+      end
+    end
+  end
 end
 
 local function has_format_config(buf)
@@ -65,7 +103,12 @@ local function has_format_config(buf)
   if vim.fs.find(names, { upward = true, path = dir })[1] then
     return true
   end
-  return names == prettier_configs and package_json_has_prettier(dir)
+  return names == prettier_configs and (package_json_has_prettier(dir) or format_script_formatters(buf) ~= nil)
+end
+
+-- JS/TS/web files: whatever `pnpm format` uses, else Prettier.
+local function web_formatters(buf)
+  return format_script_formatters(buf) or prettier
 end
 
 require("conform").setup({
@@ -85,13 +128,13 @@ require("conform").setup({
     -- (always LLVM / 2 spaces). If clang-format is missing, warn instead.
     cpp = { "clang-format", lsp_format = "never" },
     c = { "clang-format", lsp_format = "never" },
-    javascript = prettier,
-    javascriptreact = prettier,
-    typescript = prettier,
-    typescriptreact = prettier,
-    json = prettier,
-    css = prettier,
-    html = prettier,
+    javascript = web_formatters,
+    javascriptreact = web_formatters,
+    typescript = web_formatters,
+    typescriptreact = web_formatters,
+    json = web_formatters,
+    css = web_formatters,
+    html = web_formatters,
   },
   -- Make formatters follow the indent rules in config/filetypes.lua.
   -- (prettier and typstyle already default to 2 spaces, matching the rules.)
