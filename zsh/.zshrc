@@ -37,6 +37,7 @@ alias vim='nvim'
 alias py='cd "$HOME/Documents/Projects/Python/"'
 alias edudir='cd ~/Notes/edu/freshman/Spring/'
 alias olab='ssh olarsson@openlab.ics.uci.edu'
+alias tach='tmux attach -t'
 
 alias tonk='open ~/Dev/ToneKernel/build/ToneKernel_artefacts/Debug/Standalone/ToneKernel.app'
 
