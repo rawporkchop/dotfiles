@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Build and install AeroSpace from source with ~/dotfiles/aerospace-patches applied.
+# Usage: update-aerospace [tag]   (defaults to the newest release tag)
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "$(realpath "$0")")/../../.." && pwd)"
+PATCHES="$DOTFILES/aerospace-patches"
+SRC="${AEROSPACE_SRC:-$HOME/src/AeroSpace}"
+CERT=aerospace-codesign-certificate
+
+# AeroSpace's build scripts need bash 5 and Ruby 3 ahead of the macOS/Homebrew defaults.
+export PATH="/opt/homebrew/opt/ruby@3.4/bin:/opt/homebrew/bin:$PATH"
+
+for cmd in swiftly fish cargo; do
+  command -v "$cmd" >/dev/null || { echo "missing $cmd: run brew bundle in $DOTFILES" >&2; exit 1; }
+done
+
+if ! security find-identity -p codesigning | grep -q "$CERT"; then
+  cat >&2 <<EOF
+No "$CERT" code signing certificate found. Create it once in Keychain Access:
+  Certificate Assistant > Create a Certificate...
+  Name: $CERT, Identity Type: Self-Signed Root, Certificate Type: Code Signing
+EOF
+  exit 1
+fi
+
+[ -d "$SRC" ] || git clone https://github.com/nikitabobko/AeroSpace "$SRC"
+cd "$SRC"
+git fetch --tags --force origin
+tag="${1:-$(git tag --list 'v*' --sort=-v:refname | head -1)}"
+
+# Rebuild the patched branch from scratch so it always matches the tag plus our patches.
+git checkout -q -f -B patched "$tag"
+if ! git am -q --3way "$PATCHES"/*.patch; then
+  git am --abort
+  echo "Patches no longer apply on $tag; update them in $PATCHES" >&2
+  exit 1
+fi
+
+[ -f ~/.swiftly/config.json ] || swiftly init --assume-yes --no-modify-profile --skip-install
+
+# A release pinning a Swift older than Xcode's crashes on the newer macOS SDK. Build it with
+# Xcode's Swift instead; that compiler adds warnings the release didn't fix, so don't fail on them.
+pinned="$(cat .swift-version)"
+xcode_swift="$(xcrun swift --version 2>&1 | sed -nE 's/.*Apple Swift version ([0-9.]+).*/\1/p')"
+if [ "$(printf '%s\n' "$pinned" "$xcode_swift" | sort -V | head -1)" != "$xcode_swift" ]; then
+  echo "Release pins Swift $pinned; building with Xcode's Swift $xcode_swift"
+  echo xcode >.swift-version
+  sed -i '' 's/ -Xswiftc -warnings-as-errors//' build-release.sh
+  # Newer SwiftPM puts multi-arch builds elsewhere; ask it for the path like upstream now does.
+  sed -i '' 's|cp -r .build/apple/Products/Release/aerospace|cp -r "$(swift build -c release --arch arm64 --arch x86_64 --product aerospace --show-bin-path)/aerospace"|' build-release.sh
+  sed -i '' 's/SWIFT_TREAT_WARNINGS_AS_ERRORS: YES/SWIFT_TREAT_WARNINGS_AS_ERRORS: NO/' xcode/project.yml
+  sed -i '' 's/SWIFT_TREAT_WARNINGS_AS_ERRORS = YES/SWIFT_TREAT_WARNINGS_AS_ERRORS = NO/' xcode/AeroSpace.xcodeproj/project.pbxproj
+  git commit -qam "Build with Xcode's Swift $xcode_swift"
+else
+  swiftly install --assume-yes # toolchain pinned by .swift-version
+fi
+
+./build-release.sh --build-version "${tag#v}"
+./install-from-sources.sh --dont-rebuild
+
+echo "Installed AeroSpace $tag with $(ls "$PATCHES"/*.patch | wc -l | tr -d ' ') patch(es)."

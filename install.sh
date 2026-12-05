@@ -31,3 +31,4 @@ for pkg in "${PACKAGES[@]}"; do
 done
 
 echo "Done. Open a new shell; in tmux press prefix + I to install plugins."
+echo "Then run update-aerospace to build AeroSpace (it explains the one-time certificate setup)."

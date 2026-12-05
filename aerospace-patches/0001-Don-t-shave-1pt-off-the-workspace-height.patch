@@ -1,0 +1,28 @@
+From b405fcecb25d106643dd06acb0f4cd665349ca5e Mon Sep 17 00:00:00 2001
+From: oliver <olarsson@uci.edu>
+Date: Sat, 5 Dec 2026 11:03:04 -0800
+Subject: [PATCH] Don't shave 1pt off the workspace height
+
+Upstream subtracts 1 from the tiling height to work around a multi-monitor
+issue. On a single monitor it leaves a visible 1pt strip below windows
+that paint to their edge (e.g. kitty).
+---
+ Sources/AppBundle/layout/layoutRecursive.swift | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Sources/AppBundle/layout/layoutRecursive.swift b/Sources/AppBundle/layout/layoutRecursive.swift
+index 41756e54..5ba83fd3 100644
+--- a/Sources/AppBundle/layout/layoutRecursive.swift
++++ b/Sources/AppBundle/layout/layoutRecursive.swift
+@@ -8,7 +8,7 @@ extension Workspace {
+         // If monitors are aligned vertically and the monitor below has smaller width, then macOS may not allow the
+         // window on the upper monitor to take full width. rect.height - 1 resolves this problem
+         // But I also faced this problem in monitors horizontal configuration. ¯\_(ツ)_/¯
+-        try await layoutRecursive(rect.topLeftCorner, width: rect.width, height: rect.height - 1, virtual: rect, LayoutContext(self))
++        try await layoutRecursive(rect.topLeftCorner, width: rect.width, height: rect.height, virtual: rect, LayoutContext(self))
+     }
+ }
+ 
+-- 
+2.56.0
+

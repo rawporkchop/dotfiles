@@ -146,8 +146,12 @@ brew "xcodegen"
 brew "xcp"
 # Patch cd with fuzzy directory history and interactive selection
 brew "dannyben/tap/fuzzycd", trusted: true
-# AeroSpace is an i3-like tiling window manager for macOS
-cask "nikitabobko/tap/aerospace", trusted: true
+# AeroSpace is built from source with local patches by update-aerospace (aerospace/.local/bin),
+# which installs it as the aerospace-dev cask. These are its build dependencies.
+brew "bash"
+brew "fish"
+brew "ruby@3.4"
+brew "swiftly"
 # GPU-accelerated terminal emulator
 cask "alacritty"
 # Terminal-based AI coding assistant
