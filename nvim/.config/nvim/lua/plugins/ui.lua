@@ -11,10 +11,21 @@ vim.pack.add({
   gh("nvim-lua/plenary.nvim"), -- needed by todo-comments and telescope
   gh("folke/todo-comments.nvim"),
   gh("christoomey/vim-tmux-navigator"), -- <C-h/j/k/l> across splits and tmux panes
+  gh("nvimdev/dashboard-nvim"),
 })
 
 -- [[ Colorscheme ]]
-require("gruvbox").setup({ italic = { comments = false } })
+require("gruvbox").setup({
+  italic = { comments = false },
+  overrides = {
+    DashboardHeader = { link = "GruvboxYellow" },
+    DashboardIcon = { link = "GruvboxFg1" },
+    DashboardDesc = { link = "GruvboxFg1" },
+    DashboardShortCut = { link = "GruvboxGray" },
+    DashboardKey = { link = "GruvboxOrange" },
+    DashboardFooter = { link = "GruvboxGray" },
+  },
+})
 vim.cmd.colorscheme("gruvbox")
 
 -- [[ mini.nvim ]] — a collection of small, independent modules
@@ -52,6 +63,125 @@ require("lualine").setup({
     lualine_y = { "progress" },
     lualine_z = { "location" }, -- 948:64
   },
+})
+
+-- [[ Dashboard ]] start screen when nvim is opened without arguments.
+-- Press the key on the right (the last key of the shown mapping) or <CR>
+-- on a line. The "󱁐 s" part is the same action's global <leader> mapping.
+local function item(icon, desc, key, action, leader)
+  return {
+    icon = nf and icon .. "  " or "",
+    desc = desc,
+    key = key,
+    key_format = "", -- hints are drawn below instead
+    action = action,
+    hint = { leader and ((nf and "󱁐 " or "SPC ") .. leader .. " ") or "", key },
+  }
+end
+
+-- The dashboard centers each header line on its own, so pad them to one width.
+local logo = vim.split([[
+                               __
+  ___     ___    ___   __  __ /\_\    ___ ___
+ / _ `\  / __`\ / __`\/\ \/\ \\/\ \  / __` __`\
+/\ \/\ \/\  __//\ \_\ \ \ \_/ |\ \ \/\ \/\ \/\ \
+\ \_\ \_\ \____\ \____/\ \___/  \ \_\ \_\ \_\ \_\
+ \/_/\/_/\/____/\/___/  \/__/    \/_/\/_/\/_/\/_/]], "\n")
+local width = math.max(unpack(vim.tbl_map(vim.fn.strwidth, logo)))
+local header = vim.tbl_map(function(l) return l .. (" "):rep(width - vim.fn.strwidth(l)) end, logo)
+vim.list_extend(header, { "", "" })
+
+local center = {
+  item("󰈔", "New file", "e", "enew | startinsert"),
+  item("󰍉", "Find file", "f", "Telescope find_files", "s"),
+  item("󰋚", "Recently opened files", ".", "Telescope oldfiles", "s"),
+  item("󰊄", "Find word", "g", "Telescope live_grep", "s"),
+  item("󰒓", "Neovim config", "n", function()
+    require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config") })
+  end, "s"),
+  item("󰊢", "Lazygit", "l", "LazyGit"),
+  item("󰚰", "Update plugins", "u", "PackUpdate"),
+  item("󰗼", "Quit", "q", "qa"),
+}
+
+require("dashboard").setup({
+  theme = "doom",
+  hide = { statusline = false }, -- keep lualine visible
+  config = {
+    vertical_center = true,
+    header = header,
+    center = center,
+    footer = function()
+      return { "", "neovim loaded " .. #vim.pack.get(nil, { info = false }) .. " plugins" }
+    end,
+  },
+})
+
+-- dashboard-nvim centers on the whole screen ('columns'), which pushes it
+-- right when a sidebar like neo-tree is open. Center on its own window
+-- instead, and redraw whenever that window changes size.
+local function dashboard_win()
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "dashboard" then return win end
+  end
+end
+
+-- Draw the key hints ourselves: the plugin pads them by byte count, which
+-- misaligns anything with a Nerd Font glyph in it.
+local hint_ns = vim.api.nvim_create_namespace("user-dashboard-hints")
+local hint_width = math.max(unpack(vim.tbl_map(function(i)
+  return vim.fn.strwidth(i.hint[1] .. i.hint[2])
+end, center)))
+
+-- Menu lines are drawn narrower than they are here (the plugin trims the
+-- 4 cells after the description) plus the hint, so center that width.
+local function is_menu_line(line)
+  return vim.iter(center):any(function(i) return line:find(i.icon .. i.desc, 1, true) ~= nil end)
+end
+
+require("dashboard.utils").center_align = function(lines)
+  local width = vim.api.nvim_win_get_width(dashboard_win() or 0)
+  return vim.tbl_map(function(line)
+    local w = vim.api.nvim_strwidth(line)
+    if is_menu_line(line) then w = w - 4 + 2 + hint_width end
+    return (" "):rep(math.max(0, math.floor((width - w) / 2))) .. line
+  end, lines)
+end
+
+local dashboard_group = vim.api.nvim_create_augroup("user-dashboard", { clear = true })
+vim.api.nvim_create_autocmd("WinResized", {
+  group = dashboard_group,
+  callback = function()
+    local win = dashboard_win()
+    if win and vim.tbl_contains(vim.v.event.windows, win) then
+      -- The dashboard re-renders itself on VimResized
+      vim.api.nvim_win_call(win, function()
+        vim.api.nvim_exec_autocmds("VimResized", { buffer = vim.api.nvim_win_get_buf(win) })
+      end)
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd("User", {
+  group = dashboard_group,
+  pattern = "DashboardLoaded",
+  callback = function()
+    local win = dashboard_win()
+    if not win then return end
+    local buf = vim.api.nvim_win_get_buf(win)
+    vim.api.nvim_buf_clear_namespace(buf, hint_ns, 0, -1)
+    for lnum, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
+      for _, i in ipairs(center) do
+        if line:find(i.icon .. i.desc, 1, true) then
+          local pad = hint_width - vim.fn.strwidth(i.hint[1] .. i.hint[2]) + 2
+          vim.api.nvim_buf_set_extmark(buf, hint_ns, lnum - 1, 0, {
+            virt_text_pos = "eol",
+            virt_text = { { (" "):rep(pad) }, { i.hint[1], "DashboardShortCut" }, { i.hint[2], "DashboardKey" } },
+          })
+        end
+      end
+    end
+  end,
 })
 
 -- [[ which-key ]] — shows pending keybinds
