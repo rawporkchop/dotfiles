@@ -19,6 +19,9 @@ brew bundle --file="$DOTFILES/Brewfile"
 [ -d ~/.zshplugins/zsh-autocomplete ] ||
   git clone --depth 1 https://github.com/marlonrichert/zsh-autocomplete ~/.zshplugins/zsh-autocomplete
 
+# mddog
+command -v mddog >/dev/null || curl -fsSL https://mddog.dev/install.sh | sh
+
 # Existing files would make stow refuse; move them aside first.
 cd "$DOTFILES"
 for pkg in "${PACKAGES[@]}"; do
