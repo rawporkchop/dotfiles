@@ -16,6 +16,7 @@ o.ignorecase = true
 o.smartcase = true
 o.signcolumn = 'yes'
 o.updatetime = 250
+o.autoread = true -- reload files changed outside nvim (see autocmds.lua)
 o.timeoutlen = 300
 o.splitright = true
 o.splitbelow = true

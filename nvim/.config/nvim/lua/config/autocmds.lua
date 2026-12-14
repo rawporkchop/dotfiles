@@ -18,6 +18,58 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 
+-- Autoreload files changed on disk. 'autoread' only acts when nvim checks,
+-- so check on focus/idle, and watch each file buffer so changes land even
+-- while nvim sits unfocused in another pane.
+vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold', 'TermLeave' }, {
+  group = group,
+  callback = function()
+    if vim.fn.getcmdwintype() == '' then vim.cmd('checktime') end
+  end,
+})
+
+local watchers = {}
+
+local function unwatch(buf)
+  if watchers[buf] then
+    watchers[buf]:stop()
+    watchers[buf] = nil
+  end
+end
+
+local function watch(buf)
+  unwatch(buf)
+  if vim.bo[buf].buftype ~= '' then return end
+  local path = vim.api.nvim_buf_get_name(buf)
+  if path == '' or not vim.uv.fs_stat(path) then return end
+  local w = vim.uv.new_fs_event()
+  if not w then return end
+  watchers[buf] = w
+  w:start(path, {}, vim.schedule_wrap(function(err, _, events)
+    if err or not vim.api.nvim_buf_is_valid(buf) then return unwatch(buf) end
+    pcall(vim.cmd, 'checktime ' .. buf)
+    -- Atomic saves (write tmp + rename) replace the inode; re-arm the watcher
+    if events.rename then watch(buf) end
+  end))
+end
+
+vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufWritePost', 'BufFilePost' }, {
+  group = group,
+  callback = function(ev) watch(ev.buf) end,
+})
+
+vim.api.nvim_create_autocmd({ 'BufDelete', 'BufWipeout' }, {
+  group = group,
+  callback = function(ev) unwatch(ev.buf) end,
+})
+
+vim.api.nvim_create_autocmd('FileChangedShellPost', {
+  group = group,
+  callback = function(ev)
+    vim.notify('Reloaded ' .. vim.fn.fnamemodify(ev.file, ':~:.'), vim.log.levels.INFO)
+  end,
+})
+
 -- Diagnostics look & feel
 vim.diagnostic.config({
   severity_sort = true,
