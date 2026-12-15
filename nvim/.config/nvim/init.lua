@@ -45,5 +45,6 @@ require("plugins.completion")
 require("plugins.format")
 require("plugins.debug") -- nvim-dap
 require("plugins.tools") -- neo-tree, lazygit, img-clip, typst-preview
+require("plugins.ai") -- avante.nvim
 
 -- vim: ts=2 sts=2 sw=2 et

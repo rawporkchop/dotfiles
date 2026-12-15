@@ -1,5 +1,10 @@
 {
   "plugins": {
+    "avante.nvim": {
+      "rev": "6b0c359ff11ecb464a877273851888b3c5e99d57",
+      "src": "https://github.com/avante-corp/avante.nvim",
+      "version": "0.0.0 - 1.0.0"
+    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
@@ -52,6 +57,14 @@
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
+    },
+    "mega.cmdparse": {
+      "rev": "47ea5b1b23059fbb79a8e262002f32e7cd8aed90",
+      "src": "https://github.com/ColinKennedy/mega.cmdparse"
+    },
+    "mega.logging": {
+      "rev": "194ad8c300186e73c3eb1ebeb3ede42eb219be3b",
+      "src": "https://github.com/ColinKennedy/mega.logging"
     },
     "mini.nvim": {
       "rev": "b8a0af521530f8ee68c738657429eab59de6a2ae",

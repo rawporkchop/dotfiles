@@ -28,6 +28,11 @@ local hooks = {
   ['telescope-fzf-native.nvim'] = function(ev)
     if vim.fn.executable('make') == 1 then run('telescope-fzf-native', { 'make' }, ev.data.path) end
   end,
+  ['avante.nvim'] = function(ev)
+    -- Build the Rust libraries from source; needs `cargo`. The prebuilt macOS
+    -- release libraries link against a Nix store libiconv and fail to load.
+    run('avante.nvim', { 'make' }, ev.data.path)
+  end,
   ['nvim-treesitter'] = function(ev)
     if ev.data.kind ~= 'update' then return end -- parsers are installed by plugins/treesitter.lua
     if not ev.data.active then vim.cmd.packadd('nvim-treesitter') end

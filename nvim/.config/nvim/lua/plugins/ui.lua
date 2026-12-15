@@ -14,6 +14,7 @@ vim.pack.add({
 })
 
 -- [[ Colorscheme ]]
+local p = require("gruvbox").palette
 require("gruvbox").setup({
   italic = { comments = false },
   overrides = {
@@ -23,6 +24,37 @@ require("gruvbox").setup({
     DashboardShortCut = { link = "GruvboxGray" },
     DashboardKey = { link = "GruvboxOrange" },
     DashboardFooter = { link = "GruvboxGray" },
+
+    -- avante.nvim ships One Dark colors; it skips any group already defined here.
+    -- Reversed* groups sit on NormalFloat, whose background is dark1.
+    AvanteTitle = { fg = p.dark0, bg = p.bright_green },
+    AvanteReversedTitle = { fg = p.bright_green, bg = p.dark1 },
+    AvanteSubtitle = { fg = p.dark0, bg = p.bright_aqua },
+    AvanteReversedSubtitle = { fg = p.bright_aqua, bg = p.dark1 },
+    AvanteThirdTitle = { fg = p.light1, bg = p.dark2 },
+    AvanteReversedThirdTitle = { fg = p.dark2, bg = p.dark1 },
+    AvanteConfirmTitle = { fg = p.dark0, bg = p.bright_red },
+    AvanteButtonDefault = { fg = p.dark0, bg = p.light4 },
+    AvanteButtonDefaultHover = { fg = p.dark0, bg = p.bright_green },
+    AvanteButtonPrimary = { fg = p.dark0, bg = p.light4 },
+    AvanteButtonPrimaryHover = { fg = p.dark0, bg = p.bright_aqua },
+    AvanteButtonDanger = { fg = p.dark0, bg = p.light4 },
+    AvanteButtonDangerHover = { fg = p.dark0, bg = p.bright_red },
+    AvanteStateSpinnerGenerating = { fg = p.dark0, bg = p.bright_purple },
+    AvanteStateSpinnerToolCalling = { fg = p.dark0, bg = p.bright_aqua },
+    AvanteStateSpinnerFailed = { fg = p.dark0, bg = p.bright_red },
+    AvanteStateSpinnerSucceeded = { fg = p.dark0, bg = p.bright_green },
+    AvanteStateSpinnerSearching = { fg = p.dark0, bg = p.bright_blue },
+    AvanteStateSpinnerThinking = { fg = p.dark0, bg = p.bright_yellow },
+    AvanteStateSpinnerCompacting = { fg = p.dark0, bg = p.bright_orange },
+    AvanteTaskRunning = { link = "GruvboxPurple" },
+    AvanteTaskCompleted = { link = "GruvboxGreen" },
+    AvanteTaskFailed = { link = "GruvboxRed" },
+    AvanteThinking = { link = "GruvboxYellow" },
+    AvanteToBeDeleted = { bg = p.dark_red, strikethrough = true },
+    AvanteToBeDeletedWOStrikethrough = { link = "DiffDelete" },
+    AvanteConflictCurrent = { bg = p.dark_red, bold = true },
+    AvanteConflictIncoming = { bg = p.dark_green, bold = true },
   },
 })
 vim.cmd.colorscheme("gruvbox")
