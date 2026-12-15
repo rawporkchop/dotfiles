@@ -76,7 +76,11 @@ vim.diagnostic.config({
   float = { source = 'if_many' },
   underline = { severity = vim.diagnostic.severity.ERROR },
   virtual_text = { source = 'if_many', spacing = 2 },
-  jump = { float = true }, -- show the float when jumping with [d / ]d
+  jump = { -- show the float when jumping with [d / ]d
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false }) end
+    end,
+  },
   signs = vim.g.have_nerd_font and {
     text = {
       [vim.diagnostic.severity.ERROR] = '󰅚 ',
