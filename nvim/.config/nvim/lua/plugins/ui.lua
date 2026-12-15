@@ -4,7 +4,6 @@ vim.pack.add({
   gh("ellisonleao/gruvbox.nvim"),
   gh("windwp/nvim-autopairs"),
   gh("nvim-mini/mini.nvim"),
-  gh("nvim-lualine/lualine.nvim"),
   gh("folke/which-key.nvim"),
   gh("lewis6991/gitsigns.nvim"),
   gh("NMAC427/guess-indent.nvim"),
@@ -29,7 +28,7 @@ require("gruvbox").setup({
 vim.cmd.colorscheme("gruvbox")
 
 -- [[ mini.nvim ]] — a collection of small, independent modules
--- Icons (also stands in for nvim-web-devicons for other plugins, lualine included)
+-- Icons (also stands in for nvim-web-devicons for other plugins)
 if vim.g.have_nerd_font then
   require("mini.icons").setup({
     -- Resolve .conf files by name/path (kitty.conf -> kitty) instead of the
@@ -45,25 +44,7 @@ require("mini.ai").setup({ n_lines = 500 })
 -- Surround: saiw) add, sd' delete, sr)' replace
 require("mini.surround").setup()
 
--- [[ Statusline ]] — lualine with powerline arrows to match the tmux bar
--- (egel/tmux-gruvbox). Falls back to plain bars without a Nerd Font.
 local nf = vim.g.have_nerd_font
-require("lualine").setup({
-  options = {
-    theme = "gruvbox",
-    icons_enabled = nf,
-    section_separators = nf and { left = "", right = "" } or { left = "", right = "" },
-    component_separators = nf and { left = "", right = "" } or { left = "|", right = "|" },
-  },
-  sections = {
-    lualine_a = { "mode" },
-    lualine_b = { "branch", "diff", "diagnostics" },
-    lualine_c = { { "filename", path = 3 } }, -- ~/Notes/.../file.typ
-    lualine_x = { "filetype", "encoding", { "fileformat", icons_enabled = false }, "filesize" },
-    lualine_y = { "progress" },
-    lualine_z = { "location" }, -- 948:64
-  },
-})
 
 -- [[ Dashboard ]] start screen when nvim is opened without arguments.
 -- Press the key on the right (the last key of the shown mapping) or <CR>
@@ -106,7 +87,7 @@ local center = {
 
 require("dashboard").setup({
   theme = "doom",
-  hide = { statusline = false }, -- keep lualine visible
+  hide = { statusline = false }, -- keep the statusline visible
   config = {
     vertical_center = true,
     header = header,

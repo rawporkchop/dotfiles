@@ -30,6 +30,7 @@ require("config.keymaps")
 require("config.autocmds")
 require("config.filetypes") -- .tpp/.asm detection, per-language indent
 require("config.tabline") -- :TabRename + numbered tabline
+require("config.statusline") -- one pill-shaped global statusline
 
 -- Plugin manager helpers: build hooks and :Pack* commands.
 -- Must come before the first vim.pack.add() so install hooks fire.
