@@ -3,7 +3,9 @@
 # Enter switches to the highlighted session. Typing a name that matches no
 # session and pressing Enter creates it in the current directory.
 
-out=$(tmux list-sessions -F '#{session_name}' | fzf \
+# The session you're in is left out of the list.
+current=$(tmux display-message -p '#S')
+out=$(tmux list-sessions -F '#{session_name}' | grep -vxF -- "$current" | fzf \
   --print-query --reverse --info=hidden --no-scrollbar \
   --prompt='  ' --pointer='●' --border=none \
   --preview='tmux capture-pane -ep -t {}' \
