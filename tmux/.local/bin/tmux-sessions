@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Fuzzy session switcher, run in a tmux popup (prefix s, see .tmux.conf).
+# Enter switches to the highlighted session. Typing a name that matches no
+# session and pressing Enter creates it in the current directory.
+
+out=$(tmux list-sessions -F '#{session_name}' | fzf \
+  --print-query --reverse --info=hidden --no-scrollbar \
+  --prompt='  ' --pointer='●' --border=none \
+  --preview='tmux capture-pane -ep -t {}' \
+  --preview-window='right,60%,border-left' \
+  --color='bg:-1,bg+:#3c3836,gutter:-1,fg:#a89984,fg+:#ebdbb2' \
+  --color='hl:#fabd2f,hl+:#fabd2f,query:#ebdbb2,prompt:#fabd2f' \
+  --color='pointer:#fabd2f,border:#504945,preview-bg:-1')
+status=$?
+[ $status -eq 130 ] && exit 0  # Esc / ctrl-c
+
+query=$(sed -n 1p <<<"$out")
+selected=$(sed -n 2p <<<"$out")
+target=${selected:-$query}
+[ -z "$target" ] && exit 0
+
+tmux has-session -t "=$target" 2>/dev/null ||
+  tmux new-session -d -s "$target" -c "$PWD"
+tmux switch-client -t "=$target"
