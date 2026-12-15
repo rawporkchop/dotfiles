@@ -40,7 +40,6 @@ alias olab='ssh olarsson@openlab.ics.uci.edu'
 alias tach='tmux attach -t'
 alias tnew='tmux new -s'
 
-alias tonk='open ~/Dev/ToneKernel/build/ToneKernel_artefacts/Debug/Standalone/ToneKernel.app'
 
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 export PATH="$HOME/.local/share/nvim/mason/bin:$PATH"
