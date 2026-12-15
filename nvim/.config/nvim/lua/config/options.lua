@@ -26,7 +26,7 @@ vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 o.inccommand = 'split' -- live preview of :substitute
 o.cursorline = true
-o.scrolloff = 8
+o.scrolloff = 12 -- also kept at the end of the file (see autocmds.lua)
 o.confirm = true -- ask instead of failing on :q with unsaved changes
 
 -- Indentation defaults (guess-indent adjusts per file)

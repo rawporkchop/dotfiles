@@ -70,6 +70,28 @@ vim.api.nvim_create_autocmd('FileChangedShellPost', {
   end,
 })
 
+-- 'scrolloff' stops working at the end of a file because nvim won't scroll
+-- past the last line. Scroll past it ourselves so the cursor keeps the same
+-- margin from the bottom of the window.
+local function eof_scrolloff()
+  if vim.api.nvim_win_get_config(0).relative ~= '' then return end
+  local height = vim.api.nvim_win_get_height(0)
+  local so = math.min(vim.o.scrolloff, math.floor((height - 1) / 2))
+  local below = height - vim.fn.winline()
+  if below >= so then return end
+  local view = vim.fn.winsaveview()
+  local topline = math.min(view.topline + so - below, view.lnum)
+  if topline ~= view.topline then
+    view.topline = topline
+    vim.fn.winrestview(view)
+  end
+end
+
+vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI', 'WinResized' }, {
+  group = group,
+  callback = eof_scrolloff,
+})
+
 -- Diagnostics look & feel
 vim.diagnostic.config({
   severity_sort = true,
