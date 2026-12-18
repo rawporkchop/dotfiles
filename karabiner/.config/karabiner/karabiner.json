@@ -2853,12 +2853,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "a",
-                                        "modifiers": [
-                                            "left_shift"
-                                        ]
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "a"
@@ -2869,6 +2863,12 @@
                                             "name": "last_shift",
                                             "value": 1
                                         }
+                                    },
+                                    {
+                                        "key_code": "a",
+                                        "modifiers": [
+                                            "left_shift"
+                                        ]
                                     }
                                 ]
                             },
@@ -2884,9 +2884,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "a"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "a"
@@ -2897,6 +2894,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "a"
                                     }
                                 ]
                             },
@@ -2914,23 +2914,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "b"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "b",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "b"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -2946,9 +2946,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "b"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "b"
@@ -2959,6 +2956,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "b"
                                     }
                                 ]
                             },
@@ -2976,23 +2976,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "c"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "c",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "c"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3008,9 +3008,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "c"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "c"
@@ -3021,6 +3018,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "c"
                                     }
                                 ]
                             },
@@ -3038,23 +3038,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "d"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "d",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "d"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3070,9 +3070,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "d"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "d"
@@ -3083,6 +3080,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "d"
                                     }
                                 ]
                             },
@@ -3100,23 +3100,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "e"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "e",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "e"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3132,9 +3132,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "e"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "e"
@@ -3145,6 +3142,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "e"
                                     }
                                 ]
                             },
@@ -3162,23 +3162,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "f"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "f",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "f"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3194,9 +3194,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "f"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "f"
@@ -3207,6 +3204,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "f"
                                     }
                                 ]
                             },
@@ -3224,23 +3224,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "g"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "g",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "g"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3256,9 +3256,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "g"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "g"
@@ -3269,6 +3266,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "g"
                                     }
                                 ]
                             },
@@ -3286,23 +3286,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "h"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "h",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "h"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3318,9 +3318,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "h"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "h"
@@ -3331,6 +3328,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "h"
                                     }
                                 ]
                             },
@@ -3348,23 +3348,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "i"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "i",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "i"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3380,9 +3380,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "i"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "i"
@@ -3393,6 +3390,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "i"
                                     }
                                 ]
                             },
@@ -3410,23 +3410,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "j"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "j",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "j"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3442,9 +3442,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "j"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "j"
@@ -3455,6 +3452,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "j"
                                     }
                                 ]
                             },
@@ -3472,23 +3472,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "k"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "k",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "k"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3504,9 +3504,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "k"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "k"
@@ -3517,6 +3514,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "k"
                                     }
                                 ]
                             },
@@ -3534,23 +3534,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "l"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "l",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "l"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3566,9 +3566,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "l"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "l"
@@ -3579,6 +3576,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "l"
                                     }
                                 ]
                             },
@@ -3596,23 +3596,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "m"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "m",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "m"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3628,9 +3628,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "m"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "m"
@@ -3641,6 +3638,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "m"
                                     }
                                 ]
                             },
@@ -3658,23 +3658,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "n"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "n",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "n"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3690,9 +3690,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "n"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "n"
@@ -3703,6 +3700,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "n"
                                     }
                                 ]
                             },
@@ -3720,23 +3720,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "o"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "o",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "o"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3752,9 +3752,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "o"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "o"
@@ -3765,6 +3762,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "o"
                                     }
                                 ]
                             },
@@ -3782,23 +3782,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "p"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "p",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "p"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3814,9 +3814,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "p"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "p"
@@ -3827,6 +3824,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "p"
                                     }
                                 ]
                             },
@@ -3844,23 +3844,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "q"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "q",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "q"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3876,9 +3876,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "q"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "q"
@@ -3889,6 +3886,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "q"
                                     }
                                 ]
                             },
@@ -3906,23 +3906,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "r"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "r",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "r"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -3938,9 +3938,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "r"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "r"
@@ -3951,6 +3948,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "r"
                                     }
                                 ]
                             },
@@ -3968,23 +3968,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "s"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "s",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "s"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4000,9 +4000,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "s"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "s"
@@ -4013,6 +4010,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "s"
                                     }
                                 ]
                             },
@@ -4030,23 +4030,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "t"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "t",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "t"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4062,9 +4062,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "t"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "t"
@@ -4075,6 +4072,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "t"
                                     }
                                 ]
                             },
@@ -4092,23 +4092,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "u"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "u",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "u"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4124,9 +4124,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "u"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "u"
@@ -4137,6 +4134,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "u"
                                     }
                                 ]
                             },
@@ -4154,23 +4154,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "v"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "v",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "v"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4186,9 +4186,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "v"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "v"
@@ -4199,6 +4196,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "v"
                                     }
                                 ]
                             },
@@ -4216,23 +4216,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "w"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "w",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "w"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4248,9 +4248,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "w"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "w"
@@ -4261,6 +4258,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "w"
                                     }
                                 ]
                             },
@@ -4278,23 +4278,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "x"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "x",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "x"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4310,9 +4310,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "x"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "x"
@@ -4323,6 +4320,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "x"
                                     }
                                 ]
                             },
@@ -4340,23 +4340,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "y"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "y",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "y"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4372,9 +4372,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "y"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "y"
@@ -4385,6 +4382,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "y"
                                     }
                                 ]
                             },
@@ -4402,23 +4402,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "z"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "z",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "z"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4434,9 +4434,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "z"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "z"
@@ -4447,6 +4444,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "z"
                                     }
                                 ]
                             },
@@ -4464,23 +4464,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "1"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "1",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "1"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4496,9 +4496,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "1"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "1"
@@ -4509,6 +4506,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "1"
                                     }
                                 ]
                             },
@@ -4526,23 +4526,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "2"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "2",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "2"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4558,9 +4558,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "2"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "2"
@@ -4571,6 +4568,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "2"
                                     }
                                 ]
                             },
@@ -4588,23 +4588,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "3"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "3",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "3"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4620,9 +4620,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "3"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "3"
@@ -4633,6 +4630,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "3"
                                     }
                                 ]
                             },
@@ -4650,23 +4650,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "4"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "4",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "4"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4682,9 +4682,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "4"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "4"
@@ -4695,6 +4692,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "4"
                                     }
                                 ]
                             },
@@ -4712,23 +4712,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "5"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "5",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "5"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4744,9 +4744,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "5"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "5"
@@ -4757,6 +4754,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "5"
                                     }
                                 ]
                             },
@@ -4774,23 +4774,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "6"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "6",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "6"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4806,9 +4806,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "6"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "6"
@@ -4819,6 +4816,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "6"
                                     }
                                 ]
                             },
@@ -4836,23 +4836,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "7"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "7",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "7"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4868,9 +4868,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "7"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "7"
@@ -4881,6 +4878,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "7"
                                     }
                                 ]
                             },
@@ -4898,23 +4898,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "8"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "8",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "8"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4930,9 +4930,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "8"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "8"
@@ -4943,6 +4940,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "8"
                                     }
                                 ]
                             },
@@ -4960,23 +4960,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "9"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "9",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "9"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -4992,9 +4992,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "9"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "9"
@@ -5005,6 +5002,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "9"
                                     }
                                 ]
                             },
@@ -5022,23 +5022,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "0"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "0",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "0"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5054,9 +5054,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "0"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "0"
@@ -5067,6 +5064,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "0"
                                     }
                                 ]
                             },
@@ -5084,23 +5084,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "hyphen"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "hyphen",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "hyphen"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5116,9 +5116,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "hyphen"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "hyphen"
@@ -5129,6 +5126,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "hyphen"
                                     }
                                 ]
                             },
@@ -5146,23 +5146,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "equal_sign"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "equal_sign",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "equal_sign"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5178,9 +5178,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "equal_sign"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "equal_sign"
@@ -5191,6 +5188,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "equal_sign"
                                     }
                                 ]
                             },
@@ -5208,23 +5208,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "open_bracket"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "open_bracket",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "open_bracket"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5240,9 +5240,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "open_bracket"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "open_bracket"
@@ -5253,6 +5250,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "open_bracket"
                                     }
                                 ]
                             },
@@ -5270,23 +5270,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "close_bracket"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "close_bracket",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "close_bracket"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5302,9 +5302,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "close_bracket"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "close_bracket"
@@ -5315,6 +5312,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "close_bracket"
                                     }
                                 ]
                             },
@@ -5332,23 +5332,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "backslash"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "backslash",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "backslash"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5364,9 +5364,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "backslash"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "backslash"
@@ -5377,6 +5374,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "backslash"
                                     }
                                 ]
                             },
@@ -5394,23 +5394,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "semicolon"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "semicolon",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "semicolon"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5426,9 +5426,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "semicolon"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "semicolon"
@@ -5439,6 +5436,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "semicolon"
                                     }
                                 ]
                             },
@@ -5456,23 +5456,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "quote"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "quote",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "quote"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5488,9 +5488,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "quote"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "quote"
@@ -5501,6 +5498,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "quote"
                                     }
                                 ]
                             },
@@ -5518,23 +5518,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "grave_accent_and_tilde"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "grave_accent_and_tilde",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "grave_accent_and_tilde"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5550,9 +5550,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "grave_accent_and_tilde"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "grave_accent_and_tilde"
@@ -5563,6 +5560,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "grave_accent_and_tilde"
                                     }
                                 ]
                             },
@@ -5580,23 +5580,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "comma"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "comma",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "comma"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5612,9 +5612,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "comma"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "comma"
@@ -5625,6 +5622,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "comma"
                                     }
                                 ]
                             },
@@ -5642,23 +5642,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "period"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "period",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "period"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5674,9 +5674,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "period"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "period"
@@ -5687,6 +5684,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "period"
                                     }
                                 ]
                             },
@@ -5704,23 +5704,23 @@
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "last_key",
+                                            "value": "slash"
+                                        }
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "last_shift",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "slash",
                                         "modifiers": [
                                             "left_shift"
                                         ]
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_key",
-                                            "value": "slash"
-                                        }
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "last_shift",
-                                            "value": 1
-                                        }
                                     }
                                 ]
                             },
@@ -5736,9 +5736,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "slash"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "slash"
@@ -5749,6 +5746,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "slash"
                                     }
                                 ]
                             },
@@ -5767,12 +5767,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "spacebar",
-                                        "modifiers": [
-                                            "left_shift"
-                                        ]
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "spacebar"
@@ -5783,6 +5777,12 @@
                                             "name": "last_shift",
                                             "value": 1
                                         }
+                                    },
+                                    {
+                                        "key_code": "spacebar",
+                                        "modifiers": [
+                                            "left_shift"
+                                        ]
                                     }
                                 ]
                             },
@@ -5798,9 +5798,6 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "spacebar"
-                                    },
-                                    {
                                         "set_variable": {
                                             "name": "last_key",
                                             "value": "spacebar"
@@ -5811,6 +5808,9 @@
                                             "name": "last_shift",
                                             "value": 0
                                         }
+                                    },
+                                    {
+                                        "key_code": "spacebar"
                                     }
                                 ]
                             }
